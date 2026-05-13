@@ -22,7 +22,7 @@ public class AsientoEventoBO implements IAsientoEventoBO {
 
     private static AsientoEventoBO instancia;
 
-    private IAsientoEventoDAO asientoEventoDAO = AsientoEventoDAO.getInstancia();
+    private IAsientoEventoDAO asientoEventoDAO = AsientoEventoDAO.getInstance();
 
     private AsientoEventoBO() {
     }

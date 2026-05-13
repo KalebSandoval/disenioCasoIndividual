@@ -44,7 +44,7 @@ public class AsientoEventoDAO implements IAsientoEventoDAO {
         this.coleccionAsientosEventos = ConexionMongo.obtenerColeccionAsientosEvento();
     }
 
-    public static AsientoEventoDAO getInstancia() {
+    public static AsientoEventoDAO getInstance() {
         if (instancia == null) {
             instancia = new AsientoEventoDAO();
         }

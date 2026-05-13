@@ -60,12 +60,100 @@ public class EventoBO implements IEventoBO {
             throw new NegocioException(ex.getMessage());
         }
     }
-    
+
     @Override
     public boolean reducirDisponibilidadEvento(String id) throws NegocioException {
-        try{
+        try {
             return eventoDAO.reducirDisponibilidad(id);
-        } catch(PersistenciaException ex){
+        } catch (PersistenciaException ex) {
+            throw new NegocioException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Obtiene todos los eventos activos programados para el día actual.
+     *
+     * <p>
+     * Este método consulta la capa de persistencia para recuperar todos los
+     * eventos cuya fecha corresponda al día actual.
+     * </p>
+     *
+     * <p>
+     * Solamente se retornan eventos que:
+     * </p>
+     *
+     * <ul>
+     * <li>Se encuentren activos.</li>
+     * <li>Tengan disponibilidad disponible.</li>
+     * </ul>
+     *
+     * <p>
+     * Los resultados obtenidos son convertidos desde entidades del dominio
+     * hacia objetos {@link EventoDTO} para ser utilizados por la capa de
+     * presentación.
+     * </p>
+     *
+     * @return Lista de eventos programados para el día actual.
+     *
+     * @throws NegocioException Se lanza cuando ocurre un error durante la
+     * obtención de los eventos.
+     */
+    @Override
+    public List<EventoDTO> obtenerEventosActuales() throws NegocioException {
+        try {
+
+            List<EventoDTO> eventos = EventoAdapter.listaDTOs(
+                    eventoDAO.obtenerEventosActuales()
+            );
+
+            return eventos;
+
+        } catch (PersistenciaException ex) {
+            throw new NegocioException(ex.getMessage());
+        }
+    }
+
+    /**
+     * Busca eventos cuyo nombre coincida parcial o totalmente con el texto
+     * proporcionado.
+     *
+     * <p>
+     * Este método es utilizado principalmente para implementar funcionalidades
+     * de búsqueda dinámica o filtros dentro de la interfaz gráfica de usuario.
+     * </p>
+     *
+     * <p>
+     * La búsqueda es flexible e insensible a mayúsculas y minúsculas.
+     * </p>
+     *
+     * <p>
+     * Antes de realizar la búsqueda, el texto recibido es normalizado
+     * eliminando espacios innecesarios al inicio y al final mediante el método
+     * {@code trim()}.
+     * </p>
+     *
+     * @param nombre Texto utilizado para buscar coincidencias dentro del nombre
+     * de los eventos.
+     *
+     * @return Lista de eventos que coinciden con el criterio de búsqueda
+     * proporcionado.
+     *
+     * @throws NegocioException Se lanza cuando ocurre un error durante la
+     * búsqueda de eventos.
+     */
+    @Override
+    public List<EventoDTO> buscarEventosPorNombre(String nombre) throws NegocioException {
+        try {
+
+            if (nombre != null) {
+                nombre = nombre.trim();
+            }
+
+            List<EventoDTO> eventos = EventoAdapter.listaDTOs(eventoDAO.buscarPorNombre(nombre));
+
+            return eventos;
+
+        } catch (PersistenciaException ex) {
             throw new NegocioException(ex.getMessage());
         }
     }

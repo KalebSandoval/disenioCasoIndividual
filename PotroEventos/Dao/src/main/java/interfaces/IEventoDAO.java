@@ -21,6 +21,11 @@ public interface IEventoDAO {
     Evento guardar(Evento evento) throws PersistenciaException;
 
     Evento actualizarEvento(Evento evento) throws PersistenciaException;
-    
+
     boolean reducirDisponibilidad(String idEvento) throws PersistenciaException;
+
+    List<Evento> obtenerEventosActuales() throws PersistenciaException;
+
+    List<Evento> buscarPorNombre(String nombre) throws PersistenciaException;
+
 }

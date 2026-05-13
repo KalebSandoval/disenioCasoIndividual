@@ -1,35 +1,30 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entidadesmongo;
 
 import entidadesresumenmongo.AsientoEventoResumenMongo;
-import entidadesresumenmongo.EventoResumenMongo;
 
 /**
  *
  * @author maria
  */
 public class BoletoMongoEntidad {
-    
+
     private String codigoQR;
     private double precio;
     private String estado;
-    private EventoResumenMongo evento;
     private AsientoEventoResumenMongo asiento;
     private String token;
+    private AsistenciaMongoEntidad asistencia;
 
     public BoletoMongoEntidad() {
     }
 
-    public BoletoMongoEntidad(String codigoQR, double precio, String estado, EventoResumenMongo evento, AsientoEventoResumenMongo asiento, String token) {
+    public BoletoMongoEntidad(String codigoQR, double precio, String estado, AsientoEventoResumenMongo asiento, String token, AsistenciaMongoEntidad asistencia) {
         this.codigoQR = codigoQR;
         this.precio = precio;
         this.estado = estado;
-        this.evento = evento;
         this.asiento = asiento;
         this.token = token;
+        this.asistencia = asistencia;
     }
 
     public String getCodigoQR() {
@@ -56,14 +51,6 @@ public class BoletoMongoEntidad {
         this.estado = estado;
     }
 
-    public EventoResumenMongo getEvento() {
-        return evento;
-    }
-
-    public void setEvento(EventoResumenMongo evento) {
-        this.evento = evento;
-    }
-
     public AsientoEventoResumenMongo getAsiento() {
         return asiento;
     }
@@ -80,6 +67,12 @@ public class BoletoMongoEntidad {
         this.token = token;
     }
 
-    
-    
+    public AsistenciaMongoEntidad getAsistencia() {
+        return asistencia;
+    }
+
+    public void setAsistencia(AsistenciaMongoEntidad asistencia) {
+        this.asistencia = asistencia;
+    }
+
 }

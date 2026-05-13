@@ -1,7 +1,7 @@
 package Entitys;
 
 import Entitys.ENUMS.EstadoBoleto;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -12,14 +12,37 @@ import java.time.LocalDate;
  */
 public class Boleto {
 
+    private String idBoleto;
     private String codigoQR;
     private Double precio;
     private EstadoBoleto estadoBoleto;
     private Evento evento;
     private AsientoEvento asiento;
     private String token;
+    private Asistencia asistencia;
 
     public Boleto() {
+    }
+
+    public Boleto(String idBoleto, String codigoQR, Double precio, EstadoBoleto estadoBoleto, Evento evento, AsientoEvento asiento, String token, Asistencia asistencia) {
+        this.idBoleto = idBoleto;
+        this.codigoQR = codigoQR;
+        this.precio = precio;
+        this.estadoBoleto = estadoBoleto;
+        this.evento = evento;
+        this.asiento = asiento;
+        this.token = token;
+        this.asistencia = asistencia;
+    }
+
+    public Boleto(String codigoQR, Double precio, EstadoBoleto estadoBoleto, Evento evento, AsientoEvento asiento, String token, Asistencia asistencia) {
+        this.codigoQR = codigoQR;
+        this.precio = precio;
+        this.estadoBoleto = estadoBoleto;
+        this.evento = evento;
+        this.asiento = asiento;
+        this.token = token;
+        this.asistencia = asistencia;
     }
 
     public Boleto(String codigoQR, Double precio, EstadoBoleto estadoBoleto, Evento evento, AsientoEvento asiento, String token) {
@@ -29,6 +52,14 @@ public class Boleto {
         this.evento = evento;
         this.asiento = asiento;
         this.token = token;
+    }
+
+    public String getIdBoleto() {
+        return idBoleto;
+    }
+
+    public void setIdBoleto(String idBoleto) {
+        this.idBoleto = idBoleto;
     }
 
     public String getCodigoQR() {
@@ -77,6 +108,14 @@ public class Boleto {
 
     public void setToken(String token) {
         this.token = token;
+    }
+
+    public Asistencia getAsistencia() {
+        return asistencia;
+    }
+
+    public void setAsistencia(Asistencia asistencia) {
+        this.asistencia = asistencia;
     }
 
 }

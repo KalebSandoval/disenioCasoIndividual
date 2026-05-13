@@ -2,7 +2,6 @@ package adapters;
 
 import Entitys.Boleto;
 import Entitys.ENUMS.EstadoBoleto;
-import Entitys.Usuario;
 import dtos.BoletoDTO;
 import dtos.ENUMS.EstadoBoletoDTO;
 
@@ -27,7 +26,8 @@ public class BoletoAdapter {
                 convertirEstadoADTO(boletoEntidad.getEstadoBoleto()),
                 EventoAdapter.entidadADTO(boletoEntidad.getEvento()),
                 AsientoEventoAdapter.entidadADTO(boletoEntidad.getAsiento()),
-                boletoEntidad.getToken()
+                boletoEntidad.getToken(),
+                AsistenciaAdapter.convertirAsistenciaDTO(boletoEntidad.getAsistencia())
         );
     }
 
@@ -45,6 +45,7 @@ public class BoletoAdapter {
         boleto.setEvento(EventoAdapter.dtoAEntidad(boletoDTO.getEvento()));
         boleto.setAsiento(AsientoEventoAdapter.dtoAEntidad(boletoDTO.getAsiento()));
         boleto.setToken(boletoDTO.getToken());
+        boleto.setAsistencia(AsistenciaAdapter.convertirAsistenciaEntidad(boletoDTO.getAsistenciaDTO()));
 
         return boleto;
     }

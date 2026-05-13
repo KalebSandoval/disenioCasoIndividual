@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package Pantallas;
 
 import dtos.EventoDTO;
@@ -11,7 +7,7 @@ import javax.swing.Timer;
 
 /**
  *
- * @author Kaleb
+ * @author Brian Sandoval - 262741
  */
 public class FrmConsultarEventosActuales extends javax.swing.JFrame {
 

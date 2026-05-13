@@ -1,12 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package Pantallas.vistas;
 
 /**
  *
- * @author Kaleb
+ * @author Brian Sandoval - 262741
+ *
  */
 public class PnlCheckIn extends javax.swing.JPanel {
 

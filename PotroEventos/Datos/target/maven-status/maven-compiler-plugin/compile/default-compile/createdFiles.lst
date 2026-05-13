@@ -10,6 +10,7 @@ Entitys\Categoria.class
 Entitys\AsientoEvento.class
 Entitys\ENUMS\TipoUbicacionP.class
 Entitys\Seccion.class
+Entitys\Empleado.class
 Entitys\ENUMS\CategoriaEvento.class
 Entitys\ENUMS\TipoEventoP.class
 Entitys\ENUMS\EstadoAsiento.class
